@@ -1,0 +1,10 @@
+{
+	"id": "hide-from-capture",
+	"name": "Hide From Screen Capture",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Excludes all Obsidian windows from screen-share/recording capture on Windows (SetWindowDisplayAffinity).",
+	"author": "mail4headless",
+	"authorUrl": "",
+	"isDesktopOnly": true
+}

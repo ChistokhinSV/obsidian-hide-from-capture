@@ -1,0 +1,21 @@
+{
+	"name": "hide-from-capture",
+	"version": "1.0.0",
+	"description": "Obsidian plugin that excludes all Obsidian windows from screen-share/recording capture on Windows.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+	},
+	"license": "MIT",
+	"devDependencies": {
+		"@electron/remote": "^2.1.2",
+		"@types/node": "^20.11.0",
+		"builtin-modules": "^3.3.0",
+		"electron": "^28.2.0",
+		"esbuild": "^0.20.0",
+		"obsidian": "latest",
+		"tslib": "^2.6.2",
+		"typescript": "^5.4.0"
+	}
+}
