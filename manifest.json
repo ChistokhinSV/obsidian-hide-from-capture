@@ -4,7 +4,7 @@
 	"version": "1.0.0",
 	"minAppVersion": "1.4.0",
 	"description": "Excludes all Obsidian windows from screen-share/recording capture on Windows (SetWindowDisplayAffinity).",
-	"author": "mail4headless",
-	"authorUrl": "",
+	"author": "ChistokhinSV",
+	"authorUrl": "https://github.com/ChistokhinSV",
 	"isDesktopOnly": true
 }
