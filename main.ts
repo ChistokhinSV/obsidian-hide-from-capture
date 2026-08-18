@@ -18,7 +18,11 @@ export default class HideFromCapturePlugin extends Plugin {
 
 		if (this.isWindows) {
 			try {
-				this.remote = require("@electron/remote");
+				// eslint-disable-next-line @typescript-eslint/no-require-imports -- dynamic
+				// import() of an external CJS module isn't guaranteed to expose named
+				// exports via Node's cjs-module-lexer interop; require() always returns
+				// the raw module.exports object, which BrowserWindow access depends on.
+				this.remote = require("@electron/remote") as typeof import("@electron/remote");
 				this.remoteAvailable = !!this.remote?.BrowserWindow;
 			} catch (e) {
 				console.error("hide-from-capture: @electron/remote unavailable", e);
@@ -74,7 +78,8 @@ export default class HideFromCapturePlugin extends Plugin {
 	}
 
 	async loadSettings() {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+		const loaded = (await this.loadData()) as Partial<HideFromCaptureSettings> | null;
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, loaded);
 	}
 
 	async saveSettings() {
